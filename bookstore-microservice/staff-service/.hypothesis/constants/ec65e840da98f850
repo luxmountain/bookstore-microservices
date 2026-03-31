@@ -1,0 +1,4 @@
+# file: C:\Users\ADMIN\AppData\Roaming\Python\Python313\site-packages\markdown\treeprocessors.py
+# hypothesis_version: 6.151.10
+
+['\n%s', '%04d', 'br', 'code', 'd', 'inline', 'pre', 'prettify', 'unescape', '{}(\\d+){}', '{}{}{}', '{}{}{}{}']

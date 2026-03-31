@@ -1,0 +1,4 @@
+# file: C:\Users\ADMIN\AppData\Roaming\Python\Python313\site-packages\django\template\smartif.py
+# hypothesis_version: 6.151.10
+
+['!=', '(', '(%s %r)', ')', '<', '<=', '==', '>', '>=', 'and', 'in', 'is', 'is not', 'literal', 'not', 'not in', 'or']

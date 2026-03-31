@@ -1,0 +1,4 @@
+# file: D:\project\ptit\sad\bookstore-microservices\bookstore-microservice\customer-service\app\urls.py
+# hypothesis_version: 6.151.10
+
+['customer-detail', 'customer-list-create', 'customers/', 'customers/<int:pk>/']

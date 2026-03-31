@@ -1,0 +1,4 @@
+# file: D:\project\ptit\sad\bookstore-microservices\bookstore-microservice\api-gateway\app\tests.py
+# hypothesis_version: 6.151.10
+
+[b'Book Service is currently unavailable', b'Cart Service is currently unavailable', b'Customer 1', b'No books available', b'Test Book', b'backend service is currently unavailable', b'cart is empty', 200, 201, 404, 503, '/api/books/', '/api/customers/', '/api/unknown/', '/books/', '/cart/1/', '9.99', 'Author', 'Book service down', 'Cart service down', 'Content-Type', 'Service down', 'Test', 'Test Book', 'application/json', 'author', 'book_id', 'book_id=5', 'books', 'books/', 'cart-items', 'carts', 'catalogs', 'customer_id', 'customers', 'customers/', 'email', 'get', 'id', 'items', 'managers', 'name', 'orders', 'payments', 'post', 'price', 'quantity', 'recommendations', 'reviews', 'reviews/', 'shipments', 'staff', 'stock', 'test@example.com', 'title', 'unknown/']

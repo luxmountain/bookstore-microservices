@@ -1,0 +1,4 @@
+# file: D:\project\ptit\sad\bookstore-microservices\bookstore-microservice\api-gateway\service\urls.py
+# hypothesis_version: 6.151.10
+
+['app.urls']

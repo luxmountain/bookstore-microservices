@@ -1,0 +1,4 @@
+# file: C:\Users\ADMIN\AppData\Roaming\Python\Python313\site-packages\markdown\preprocessors.py
+# hypothesis_version: 6.151.10
+
+['(?<=\\n) +\\n', 'html_block', 'normalize_whitespace']

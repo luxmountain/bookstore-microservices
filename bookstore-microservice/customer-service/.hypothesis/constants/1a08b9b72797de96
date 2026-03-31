@@ -1,0 +1,4 @@
+# file: D:\project\ptit\sad\bookstore-microservices\bookstore-microservice\customer-service\service\settings.py
+# hypothesis_version: 6.151.10
+
+['*', 'CART_SERVICE_URL', 'ENGINE', 'NAME', 'app', 'db.sqlite3', 'default', 'django.contrib.auth', 'rest_framework', 'service.urls']

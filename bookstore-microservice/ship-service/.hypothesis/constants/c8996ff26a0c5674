@@ -1,0 +1,4 @@
+# file: C:\Users\ADMIN\AppData\Roaming\Python\Python313\site-packages\markdown\htmlparser.py
+# hypothesis_version: 6.151.10
+
+['"', '&#{};', '&{};', "'", '-->', '/>', '<', '<!', '<!--{}-->', '<![', '<![CDATA[', '<![{}{}', '<!{}>', '</>', '</{}>', '<?', '<?{}?>', '<[a-zA-Z]|</>', '>', 'CDATA[', '\\?>', ']>', ']]>', '^([ ]*\\n){2}', 'convert_charrefs', 'hr', 'html.parser', 'htmlparser']

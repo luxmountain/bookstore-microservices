@@ -1,0 +1,4 @@
+# file: D:\project\ptit\sad\bookstore-microservices\bookstore-microservice\customer-service\app\views.py
+# hypothesis_version: 6.151.10
+
+['/carts/', 'CART_SERVICE_URL', 'Not found.', 'POST', 'customer_id', 'detail']

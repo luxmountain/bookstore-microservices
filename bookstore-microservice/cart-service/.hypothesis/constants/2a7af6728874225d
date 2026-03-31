@@ -1,0 +1,4 @@
+# file: C:\Users\ADMIN\AppData\Roaming\Python\Python313\site-packages\django\db\models\enums.py
+# hypothesis_version: 6.151.10
+
+['Choices', 'ChoicesMeta', 'IntegerChoices', 'TextChoices', '_', '__empty__']

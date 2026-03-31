@@ -1,0 +1,1 @@
+# comment-rate-service project

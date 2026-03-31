@@ -1,0 +1,4 @@
+# file: D:\project\ptit\sad\bookstore-microservices\bookstore-microservice\comment-rate-service\app\migrations\0001_initial.py
+# hypothesis_version: 6.151.10
+
+['ID', 'Review', 'book_id', 'comment', 'created_at', 'customer_id', 'id', 'rating']

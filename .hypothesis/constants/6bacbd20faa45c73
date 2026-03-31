@@ -1,0 +1,4 @@
+# file: D:\project\ptit\sad\bookstore-microservices\bookstore-microservice\recommender-ai-service\app\migrations\0001_initial.py
+# hypothesis_version: 6.151.10
+
+['ID', 'Recommendation', 'book_ids', 'customer_id', 'generated_at', 'id']

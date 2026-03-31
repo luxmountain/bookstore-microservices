@@ -1,0 +1,4 @@
+# file: D:\project\ptit\sad\bookstore-microservices\bookstore-microservice\api-gateway\app\views.py
+# hypothesis_version: 6.151.10
+
+[404, 503, '/', 'Content-Type', 'QUERY_STRING', 'application/json', 'books', 'books.html', 'cart', 'cart-items', 'cart.html', 'carts', 'catalogs', 'customer_id', 'customers', 'data', 'error', 'error.html', 'get', 'headers', 'managers', 'message', 'orders', 'patch', 'path', 'payments', 'post', 'put', 'recommendations', 'reviews', 'shipments', 'staff']

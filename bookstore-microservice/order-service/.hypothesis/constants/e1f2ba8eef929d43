@@ -1,0 +1,4 @@
+# file: D:\project\ptit\sad\bookstore-microservices\bookstore-microservice\order-service\app\views.py
+# hypothesis_version: 6.151.10
+
+[200, 300, '/payments/', '/shipments/', 'Failed', 'Not found.', 'PAY_SERVICE_URL', 'POST', 'SHIP_SERVICE_URL', 'amount', 'detail', 'order_id', 'shipping_method']
