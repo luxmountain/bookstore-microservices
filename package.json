@@ -1,0 +1,32 @@
+{
+  "name": "bookstore-microservices",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:buyer": "yarn workspace buyer-app dev",
+    "dev:admin": "yarn workspace admin-app dev",
+    "dev:frontend": "concurrently \"yarn dev:buyer\" \"yarn dev:admin\"",
+    "dev:backend": "docker compose -f bookstore-microservice/docker-compose.yml up --build",
+    "dev:backend:detach": "docker compose -f bookstore-microservice/docker-compose.yml up --build -d",
+    "dev": "concurrently -n backend,buyer,admin -c blue,green,yellow \"yarn dev:backend\" \"yarn dev:buyer\" \"yarn dev:admin\"",
+    "dev:full": "yarn dev:backend:detach && concurrently -n buyer,admin -c green,yellow \"yarn dev:buyer\" \"yarn dev:admin\"",
+    "stop:backend": "docker compose -f bookstore-microservice/docker-compose.yml down",
+    "build:buyer": "yarn workspace buyer-app build",
+    "build:admin": "yarn workspace admin-app build",
+    "build": "concurrently \"yarn build:buyer\" \"yarn build:admin\"",
+    "test:buyer": "yarn workspace buyer-app test",
+    "test:admin": "yarn workspace admin-app test",
+    "test": "concurrently \"yarn test:buyer\" \"yarn test:admin\"",
+    "lint:buyer": "yarn workspace buyer-app lint",
+    "lint:admin": "yarn workspace admin-app lint",
+    "lint": "concurrently \"yarn lint:buyer\" \"yarn lint:admin\""
+  },
+  "workspaces": [
+    "bookstore-frontend/buyer-app",
+    "bookstore-frontend/admin-app"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "packageManager": "yarn@4.13.0"
+}
