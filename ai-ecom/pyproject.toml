@@ -1,0 +1,40 @@
+[project]
+name = "customer-behavior-advisor"
+version = "0.1.0"
+description = "Phân tích hành vi khách hàng để tư vấn dịch vụ"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    "fastapi>=0.100",
+    "uvicorn>=0.20",
+    "gradio>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "hypothesis>=6.0",
+]
+llm = [
+    "openai>=1.0",
+    "python-dotenv>=1.0",
+]
+kaggle = [
+    "kagglehub>=0.2",
+]
+
+[project.scripts]
+train-model = "behavior_analysis.train:main"
+serve = "behavior_analysis.app:main"
+download-data = "behavior_analysis.download_data:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
