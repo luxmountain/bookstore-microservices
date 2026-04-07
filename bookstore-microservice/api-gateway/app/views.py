@@ -9,22 +9,22 @@ from .resilience import resilient_request, ServiceUnavailableError
 
 # Service URL routing map for /api/* proxy
 SERVICE_ROUTES = {
-    'customers': 'http://customer-service:8001',
-    'staff': 'http://staff-service:8004',
-    'managers': 'http://manager-service:8005',
-    'catalogs': 'http://catalog-service:8006',
-    'books': 'http://book-service:8002',
-    'carts': 'http://cart-service:8003',
-    'cart-items': 'http://cart-service:8003',
-    'orders': 'http://order-service:8007',
-    'payments': 'http://pay-service:8008',
-    'shipments': 'http://ship-service:8009',
-    'reviews': 'http://comment-rate-service:8010',
-    'recommendations': 'http://recommender-ai-service:8011',
+    'customers': 'http://customer-service:8000',
+    'staff': 'http://staff-service:8000',
+    'managers': 'http://manager-service:8000',
+    'catalogs': 'http://catalog-service:8000',
+    'books': 'http://book-service:8000',
+    'carts': 'http://cart-service:8000',
+    'cart-items': 'http://cart-service:8000',
+    'orders': 'http://order-service:8000',
+    'payments': 'http://pay-service:8000',
+    'shipments': 'http://ship-service:8000',
+    'reviews': 'http://comment-rate-service:8000',
+    'recommendations': 'http://recommender-ai-service:8000',
 }
 
-BOOK_SERVICE_URL = 'http://book-service:8002'
-CART_SERVICE_URL = 'http://cart-service:8003'
+BOOK_SERVICE_URL = 'http://book-service:8000'
+CART_SERVICE_URL = 'http://cart-service:8000'
 
 
 class ApiProxyView(View):

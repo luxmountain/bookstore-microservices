@@ -2,3 +2,4 @@ django
 djangorestframework
 requests
 PyJWT
+django-cors-headers

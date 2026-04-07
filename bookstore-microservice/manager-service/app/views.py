@@ -1,9 +1,38 @@
+import datetime
+
+import jwt
+from django.conf import settings
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 
 from .models import Manager
 from .serializers import ManagerSerializer
+
+
+def _make_token(user):
+    payload = {
+        'user_id': user.id,
+        'email': user.email,
+        'exp': datetime.datetime.utcnow() + datetime.timedelta(days=7),
+    }
+    return jwt.encode(payload, settings.JWT_SECRET_KEY, algorithm='HS256')
+
+
+class ManagerLogin(APIView):
+    """POST: login by email, return user info + JWT token."""
+
+    def post(self, request):
+        email = request.data.get('email')
+        if not email:
+            return Response({'detail': 'Email is required.'}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            manager = Manager.objects.get(email=email)
+        except Manager.DoesNotExist:
+            return Response({'detail': 'Manager not found.'}, status=status.HTTP_404_NOT_FOUND)
+        data = ManagerSerializer(manager).data
+        data['token'] = _make_token(manager)
+        return Response(data)
 
 
 class ManagerListCreate(APIView):

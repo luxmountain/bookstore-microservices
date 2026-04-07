@@ -1,6 +1,9 @@
+import datetime
 import logging
 import os
 
+import jwt
+from django.conf import settings
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
@@ -12,6 +15,31 @@ from .resilience import resilient_request, ServiceUnavailableError
 logger = logging.getLogger(__name__)
 
 CART_SERVICE_URL = os.environ.get('CART_SERVICE_URL', 'http://cart-service:8003')
+
+
+def _make_token(user):
+    payload = {
+        'user_id': user.id,
+        'email': user.email,
+        'exp': datetime.datetime.utcnow() + datetime.timedelta(days=7),
+    }
+    return jwt.encode(payload, settings.JWT_SECRET_KEY, algorithm='HS256')
+
+
+class CustomerLogin(APIView):
+    """POST: login by email, return user info + JWT token."""
+
+    def post(self, request):
+        email = request.data.get('email')
+        if not email:
+            return Response({'detail': 'Email is required.'}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            customer = Customer.objects.get(email=email)
+        except Customer.DoesNotExist:
+            return Response({'detail': 'Customer not found.'}, status=status.HTTP_404_NOT_FOUND)
+        data = CustomerSerializer(customer).data
+        data['token'] = _make_token(customer)
+        return Response(data)
 
 
 class CustomerListCreate(APIView):
@@ -41,10 +69,9 @@ class CustomerListCreate(APIView):
                     exc,
                 )
 
-            return Response(
-                CustomerSerializer(customer).data,
-                status=status.HTTP_201_CREATED,
-            )
+            data = CustomerSerializer(customer).data
+            data['token'] = _make_token(customer)
+            return Response(data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
