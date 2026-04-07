@@ -1,14 +1,31 @@
 import os
 
+import requests as http_requests
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 
 from .models import Cart, CartItem
-from .serializers import CartSerializer, CartItemSerializer
+from .serializers import CartSerializer, CartItemSerializer, CartItemWriteSerializer
 from .resilience import resilient_request, ServiceUnavailableError
 
 BOOK_SERVICE_URL = os.environ.get('BOOK_SERVICE_URL', 'http://book-service:8002')
+
+
+def _enrich_items(items_data):
+    """Attach book details to each cart item."""
+    book_ids = {item['book_id'] for item in items_data}
+    books = {}
+    for bid in book_ids:
+        try:
+            resp = http_requests.get(f"{BOOK_SERVICE_URL}/books/{bid}/", timeout=5)
+            if resp.status_code == 200:
+                books[bid] = resp.json()
+        except Exception:
+            pass
+    for item in items_data:
+        item['book'] = books.get(item['book_id'])
+    return items_data
 
 
 class CartCreate(APIView):
@@ -32,8 +49,9 @@ class ViewCart(APIView):
             return Response(
                 {'detail': 'Not found.'}, status=status.HTTP_404_NOT_FOUND
             )
-        serializer = CartSerializer(cart)
-        return Response(serializer.data)
+        data = CartSerializer(cart).data
+        data['items'] = _enrich_items(data.get('items', []))
+        return Response(data)
 
 
 class AddCartItem(APIView):
@@ -44,22 +62,24 @@ class AddCartItem(APIView):
 
         # Validate book exists via Book_Service
         try:
-            resp = resilient_request(
-                'GET',
-                f"{BOOK_SERVICE_URL}/books/{book_id}/",
-            )
+            resp = http_requests.get(f"{BOOK_SERVICE_URL}/books/{book_id}/", timeout=5)
             if resp.status_code == 404:
                 return Response(
                     {'error': 'Book not found.'},
                     status=status.HTTP_400_BAD_REQUEST,
                 )
-        except ServiceUnavailableError:
+        except Exception:
             return Response(
                 {'error': 'Book service unavailable.'},
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
 
-        serializer = CartItemSerializer(data=request.data)
+        # Accept cart_id from frontend, map to cart FK
+        write_data = request.data.copy() if hasattr(request.data, 'copy') else dict(request.data)
+        if 'cart_id' in write_data and 'cart' not in write_data:
+            write_data['cart'] = write_data.pop('cart_id')
+
+        serializer = CartItemWriteSerializer(data=write_data)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
@@ -81,7 +101,7 @@ class CartItemDetail(APIView):
             return Response(
                 {'detail': 'Not found.'}, status=status.HTTP_404_NOT_FOUND
             )
-        serializer = CartItemSerializer(item, data=request.data)
+        serializer = CartItemWriteSerializer(item, data=request.data, partial=True)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)

@@ -5,7 +5,17 @@ from .models import Cart, CartItem
 class CartItemSerializer(serializers.ModelSerializer):
     class Meta:
         model = CartItem
-        fields = '__all__'
+        fields = ['id', 'cart', 'book_id', 'quantity']
+
+
+class CartItemWriteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CartItem
+        fields = ['id', 'cart', 'book_id', 'quantity']
+        extra_kwargs = {
+            'cart': {'required': False},
+            'book_id': {'required': False},
+        }
 
 
 class CartSerializer(serializers.ModelSerializer):

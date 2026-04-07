@@ -7,8 +7,11 @@ from django.http import JsonResponse
 PUBLIC_PATHS = [
     '/books/',
     '/cart/',
-    '/api/customers/login/',
+    '/api/books/',
+    '/api/catalogs/',
+    '/api/reviews/',
     '/api/customers/',
+    '/api/customers/login/',
     '/api/staff/login/',
     '/api/managers/login/',
 ]
